@@ -1,0 +1,244 @@
+{
+  "id": "7x9niy0",
+  "name": "SprayCheck",
+  "blocks": [
+    {
+      "id": "ig9w8u5",
+      "type": "document",
+      "title": "Document 1",
+      "expected": "pesticide label",
+      "verify": true,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "image3.jpeg",
+      "after": []
+    },
+    {
+      "id": "33kylaw",
+      "type": "parse",
+      "title": "Parse 1",
+      "doc": "ig9w8u5",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "format": "md",
+      "when": null,
+      "after": [
+        "ig9w8u5"
+      ]
+    },
+    {
+      "id": "nenly4e",
+      "type": "classify",
+      "title": "Kind 1",
+      "doc": "ig9w8u5",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "labels": [
+        "pesticide_label",
+        "other_document"
+      ],
+      "when": null,
+      "after": [
+        "ig9w8u5"
+      ],
+      "descriptions": [
+        "A pesticide, insecticide, herbicide, or fungicide product label with active ingredient, dosage, or safety warnings",
+        "Any document or image that is not a pesticide or agrochemical product label"
+      ]
+    },
+    {
+      "id": "zmu2vgp",
+      "type": "extract",
+      "title": "Fields 1",
+      "doc": "ig9w8u5",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "product_name",
+          "kind": "str",
+          "hint": "Product name on the pesticide label; never guess, use null/unclear if missing or unreadable"
+        },
+        {
+          "key": "approved_crop",
+          "kind": "str",
+          "hint": "Approved crop(s) listed on the label (e.g. cotton); never guess, use null/unclear if missing or unreadable"
+        },
+        {
+          "key": "target_pest",
+          "kind": "str",
+          "hint": "Target pest(s) listed on the label; never guess, use null/unclear if missing or unreadable"
+        },
+        {
+          "key": "dosage",
+          "kind": "str",
+          "hint": "Recommended dosage on the label; never guess, use null/unclear if missing or unreadable"
+        },
+        {
+          "key": "expiry_date",
+          "kind": "date",
+          "hint": "Expiry date or best before date on the label; never guess, use null/unclear if missing or unreadable"
+        },
+        {
+          "key": "batch_number",
+          "kind": "code",
+          "hint": "Batch number or lot number on the label; never guess, use null/unclear if missing or unreadable"
+        },
+        {
+          "key": "active_ingredient",
+          "kind": "str",
+          "hint": "Active chemical or bio ingredient and percentage on the label; never guess, use null/unclear if missing or unreadable"
+        },
+        {
+          "key": "toxicity_triangle",
+          "kind": "str",
+          "hint": "Toxicity warning color/band on the label (e.g., Red, Yellow, Blue, Green); never guess, use null/unclear if missing or unreadable"
+        },
+        {
+          "key": "safety_warnings",
+          "kind": "str",
+          "hint": "Key PPE, handling, or pre-harvest safety instructions on the label; never guess, use null/unclear if missing or unreadable"
+        }
+      ],
+      "when": null,
+      "after": [
+        "nenly4e"
+      ]
+    },
+    {
+      "id": "2l6woft",
+      "type": "check",
+      "title": "Checks 1",
+      "rules": [
+        {
+          "id": "j55ar62",
+          "field": "zmu2vgp.expiry_date",
+          "op": "after",
+          "value": "today",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "8e32485",
+          "field": "zmu2vgp.approved_crop",
+          "op": "contains",
+          "value": "cotton",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        },
+        {
+          "id": "mg4ae2s",
+          "field": "zmu2vgp.product_name",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "4qfjfb6",
+          "field": "zmu2vgp.target_pest",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "ay22gn4",
+          "field": "zmu2vgp.dosage",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "o4k5l43",
+          "field": "zmu2vgp.batch_number",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "x5c18vq",
+          "field": "zmu2vgp.active_ingredient",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "z3h8zbx",
+          "field": "zmu2vgp.toxicity_triangle",
+          "op": "present",
+          "value": "",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "9txlh3w",
+          "field": "zmu2vgp.toxicity_triangle",
+          "op": "not_equals",
+          "value": "Red",
+          "value2": "",
+          "other": "",
+          "severity": "flag"
+        },
+        {
+          "id": "4mr03fo",
+          "field": "nenly4e.label",
+          "op": "equals",
+          "value": "pesticide_label",
+          "value2": "",
+          "other": "",
+          "severity": "fail"
+        }
+      ],
+      "when": null,
+      "after": [
+        "zmu2vgp"
+      ]
+    },
+    {
+      "id": "5fdpita",
+      "type": "ask",
+      "title": "SprayCheck Result",
+      "doc": "ig9w8u5",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "prompt": "STRICT RULE: Read {{Checks 1}} FIRST. If any check is rejected (not a pesticide_label, expiry passed, or crop does not match cotton), Verdict MUST be 'Do not use / వాడకండి'. If any required field is missing/null/not read or toxicity_triangle is Red, Verdict MUST be 'Ask an expert / నిపుణుడిని అడగండి' (NEVER say 'Label matches'). Only if ALL checks pass may you output 'Label matches / లేబుల్ సరిపోయింది'.\n\nOutput Bilingual (English + simple Telugu) Farmer Safety Card with ALL 9 sections (a)-(i):\n(a) Final Verdict / తుది నిర్ణయం: Per STRICT RULE above.\n(b) Exact Reason / ఖచ్చితమైన కారణం: 1 line English + 1 line Telugu from Checks 1.\n(c) Extracted JSON (all 9 fields) / సేకరించిన వివరాలు: Print {{Fields 1}} JSON.\n(d) Before You Spray Checklist / పిచికారీ ముందు జాగ్రత్తలు (English+Telugu): PPE, Dosage check, Pre-harvest interval (PHI).\n(e) Dealer Question / డీలర్ ప్రశ్న: If 'Ask an expert', Telugu+English question for dealer on missing details.\n(f) Mandatory Disclaimer / గమనిక: \"Note: 'Label matches' does not mean the product is genuine or safe. / గమనిక: లేబుల్ సరిపోవడం అంటే మందు అసలైనది లేదా పూర్తిగా సురక్షితమైనది అని కాదు.\"\n(g) Cross-Check Verification (Fields 1 vs Parse 1): Check if any null/missing field in Fields 1 appears in {{Parse 1}} raw Markdown (fine print/back panel). Never overwrite Checks 1 verdict; report found vs missed.\n(h) Readability & Confidence Score: High (8-9/9), Medium (5-7/9), or Low (0-4/9) with exact count (e.g. 4/9 readable).\n(i) Counterfeit / Trust Red-Flag Checklist (English+Telugu): Answer Yes/No/Not visible without guessing: (1) CIB&RC Reg No. visible? (2) Batch no. present? (3) Toxicity triangle color visible? (4) Mfg vs expiry date logical?",
+      "useEarlier": true,
+      "when": null,
+      "after": [
+        "2l6woft"
+      ]
+    },
+    {
+      "id": "co4oegm",
+      "type": "review",
+      "title": "Review 1",
+      "instruction": "If Checks 1 flagged missing/unreadable fields or a safety concern, an agronomist or dealer should inspect the pesticide label, verify or correct the extracted fields, and approve or reject before spraying.",
+      "editable": true,
+      "ports": false,
+      "when": null,
+      "after": [
+        "2l6woft"
+      ]
+    }
+  ]
+}
